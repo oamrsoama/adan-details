@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adan Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #080808;
+    --panel: #101010;
+    --panel2: #151515;
+    --green: #1DB954;
+    --green-dark: #158f3e;
+    --white: #F4F4F4;
+    --muted: #666;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px;
+    background: rgba(8,8,8,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(29,185,84,0.08);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 4px;
+  }
+  .logo span { color: var(--green); }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav a {
+    text-decoration: none; color: var(--muted);
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: #000 !important;
+    padding: 10px 22px; border-radius: 2px; font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: #25d366; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 75% 35%, rgba(29,185,84,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 25% 75%, rgba(29,185,84,0.04) 0%, transparent 50%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 59px,
+      rgba(29,185,84,0.03) 59px, rgba(29,185,84,0.03) 60px
+    );
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 620px; }
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(29,185,84,0.3);
+    padding: 6px 16px; border-radius: 20px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--green); margin-bottom: 28px;
+  }
+  .hero-pill::before { content: '●'; font-size: 7px; }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 9vw, 106px);
+    line-height: 0.9; letter-spacing: 1px; margin-bottom: 26px;
+  }
+  h1 .outline {
+    -webkit-text-stroke: 1px var(--green);
+    color: transparent;
+  }
+  .hero-desc {
+    font-size: 14px; color: var(--muted);
+    max-width: 420px; margin-bottom: 14px; line-height: 1.9;
+  }
+  .hero-loc {
+    font-size: 11px; color: var(--green); letter-spacing: 3px;
+    text-transform: uppercase; margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 14px; }
+  .btn-primary {
+    background: var(--green); color: #000;
+    padding: 15px 34px; text-decoration: none;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+    border-radius: 2px; transition: all 0.3s;
+  }
+  .btn-primary:hover { background: #25d366; transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.12); color: var(--white);
+    padding: 15px 34px; text-decoration: none;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    border-radius: 2px; transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #181818; border-bottom: 1px solid #181818;
+  }
+  .stat { padding: 34px 20px; text-align: center; border-right: 1px solid #181818; }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; color: var(--green); line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); margin-top: 6px;
+  }
+
+  .section { padding: 96px 48px; }
+  .eyebrow {
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--green); margin-bottom: 14px;
+  }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 60px);
+    line-height: 1; margin-bottom: 52px;
+  }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: #181818;
+  }
+  .svc {
+    background: var(--panel); padding: 36px 28px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .svc:hover { border-bottom-color: var(--green); background: #131313; }
+  .svc-icon { font-size: 26px; margin-bottom: 18px; }
+  .svc h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; letter-spacing: 1px; margin-bottom: 10px;
+  }
+  .svc p { font-size: 13px; color: var(--muted); line-height: 1.8; }
+  .svc-price {
+    margin-top: 18px; font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--green);
+  }
+
+  .monthly {
+    background: var(--panel);
+    border: 1px solid rgba(29,185,84,0.2);
+    border-radius: 4px;
+    padding: 48px;
+    margin-top: 2px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  }
+  .monthly h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; margin-bottom: 14px;
+  }
+  .monthly p { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+  .monthly-perks { display: flex; flex-direction: column; gap: 10px; }
+  .perk { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  .perk::before { content: '✓'; color: var(--green); font-weight: 600; }
+  .monthly-price {
+    text-align: center;
+    background: var(--black);
+    border: 1px solid #1e1e1e; border-radius: 4px; padding: 36px;
+  }
+  .price-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .price-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px; color: var(--green); line-height: 1;
+  }
+  .price-per { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .process-wrap { background: var(--panel); padding: 96px 48px; }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; background: #181818; margin-top: 52px;
+  }
+  .step { background: var(--black); padding: 36px 24px; }
+  .step-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; color: rgba(29,185,84,0.15); line-height: 1; margin-bottom: 14px;
+  }
+  .step h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .step p { font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+  .cta-wrap {
+    padding: 110px 48px; text-align: center;
+    background: radial-gradient(ellipse at center, rgba(29,185,84,0.06) 0%, transparent 65%);
+    border-top: 1px solid #181818;
+  }
+  .cta-wrap h2 { margin-bottom: 12px; }
+  .cta-wrap p { color: var(--muted); font-size: 14px; margin-bottom: 40px; }
+
+  footer {
+    background: var(--panel); border-top: 1px solid #181818;
+    padding: 26px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 11px; color: var(--muted); }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px; letter-spacing: 3px;
+  }
+  .footer-logo span { color: var(--green); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    nav ul { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { border-bottom: 1px solid #181818; }
+    .section { padding: 60px 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .monthly { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+    .process-wrap { padding: 60px 20px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .cta-wrap { padding: 80px 20px; }
+    footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ADAN <span>DETAILS</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#contact">Book</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-pill">Mobile · We Come To You</div>
+    <h1>CLEAN CAR.<br><span class="outline">EVERY TIME.</span></h1>
+    <p class="hero-desc">Exterior wash, interior clean, and monthly maintenance — professional mobile detailing in Tacoma and Puyallup, WA.</p>
+    <div class="hero-loc">📍 Tacoma / Puyallup, WA</div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book Your Detail</a>
+      <a href="#services" class="btn-ghost">View Services</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">5★</div>
+    <div class="stat-label">Google Rated</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Mobile Service</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">WA</div>
+    <div class="stat-label">Tacoma & Puyallup</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">DM</div>
+    <div class="stat-label">To Book Fast</div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="eyebrow">What We Offer</div>
+  <h2>OUR SERVICES</h2>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-icon">✦</div>
+      <h3>Exterior Wash</h3>
+      <p>Full hand wash, wheel clean, tire shine, and window polish. Spotless from bumper to bumper.</p>
+      <div class="svc-price">From $60</div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">◈</div>
+      <h3>Interior Clean</h3>
+      <p>Full vacuum, wipe-down, mat cleaning, and interior windows. Fresh inside every time.</p>
+      <div class="svc-price">From $80</div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">◆</div>
+      <h3>Full Detail</h3>
+      <p>Complete interior and exterior package. The best way to keep your car in top condition.</p>
+      <div class="svc-price">From $130</div>
+    </div>
+  </div>
+
+  <div class="monthly" id="monthly">
+    <div>
+      <h3>MONTHLY MAINTENANCE</h3>
+      <p>Keep your car looking its best all year round. Book a recurring slot and we'll take care of the rest.</p>
+      <div class="monthly-perks">
+        <div class="perk">Priority scheduling every month</div>
+        <div class="perk">Consistent results, no surprises</div>
+        <div class="perk">Save vs. one-off bookings</div>
+        <div class="perk">DM for details and availability</div>
+      </div>
+    </div>
+    <div class="monthly-price">
+      <div class="price-label">Starting from</div>
+      <div class="price-num">$60</div>
+      <div class="price-per">/ month</div>
+    </div>
+  </div>
+</section>
+
+<div class="process-wrap" id="process">
+  <div class="eyebrow">Simple Process</div>
+  <h2>HOW IT WORKS</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">01</div>
+      <h4>DM to Book</h4>
+      <p>Tell us your vehicle and preferred service. We respond fast.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <h4>Pick a Time</h4>
+      <p>We work around your schedule — flexible and reliable.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <h4>We Show Up</h4>
+      <p>We bring everything. You don't need to go anywhere.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">04</div>
+      <h4>Drive Clean</h4>
+      <p>Leave with a car that looks and feels brand new.</p>
+    </div>
+  </div>
+</div>
+
+<section class="cta-wrap" id="contact">
+  <div class="eyebrow">Ready?</div>
+  <h2>BOOK YOUR DETAIL TODAY</h2>
+  <p>DM us on Instagram — fast response, no hassle.</p>
+  <a href="https://instagram.com/adan.details" class="btn-primary">DM to Book</a>
+</section>
+
+<footer>
+  <p>© 2025 Adan Details · Tacoma / Puyallup, WA · Mobile Service</p>
+  <div class="footer-logo">ADAN <span>DETAILS</span></div>
+</footer>
+
+</body>
+</html>
